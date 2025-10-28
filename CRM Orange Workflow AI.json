@@ -1,0 +1,1282 @@
+{
+  "name": "CRM Orange Workflow AI",
+  "nodes": [
+    {
+      "parameters": {
+        "updates": [
+          "messages"
+        ],
+        "options": {}
+      },
+      "type": "n8n-nodes-base.whatsAppTrigger",
+      "typeVersion": 1,
+      "position": [
+        1888,
+        480
+      ],
+      "id": "04dee4db-ab7f-42c2-aa4e-c2f52a948f34",
+      "name": "WhatsApp Trigger",
+      "webhookId": "f69ba1f7-56f9-4fcb-8059-7978fe0d149e",
+      "credentials": {
+        "whatsAppTriggerApi": {
+          "id": "YEeQfYDrHAYMoho8",
+          "name": "WhatsApp OAuth account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "603fa40f-f0b7-44c5-b389-6d3a3d6f5fc8",
+              "name": "chatInput",
+              "value": "={{ $('WhatsApp Trigger')?.item.json.messages[0].text.body || \"\" }}",
+              "type": "string"
+            },
+            {
+              "id": "236153f0-243f-460d-bbd9-32f6f05f3fc4",
+              "name": "sessionId",
+              "value": "={{ $('WhatsApp Trigger')?.item.json.contacts[0].wa_id }}",
+              "type": "string"
+            },
+            {
+              "id": "2a92f50c-5898-46c4-8f49-03638f5015ca",
+              "name": "First_Name",
+              "value": "={{ $json.First_Name }}",
+              "type": "string"
+            },
+            {
+              "id": "9ce21368-2d5f-4d9f-9243-60ea146ecc9b",
+              "name": "Last_Name",
+              "value": "={{ $json.Last_Name }}",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        4128,
+        288
+      ],
+      "id": "d95de930-6273-4d0e-aed0-513e6d710bf7",
+      "name": "Set ChatInput"
+    },
+    {
+      "parameters": {
+        "rules": {
+          "values": [
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "strict",
+                  "version": 2
+                },
+                "conditions": [
+                  {
+                    "leftValue": "={{ $('WhatsApp Trigger').item.json.messages[0].type}}",
+                    "rightValue": "text",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals"
+                    },
+                    "id": "651bce80-5c7d-4cdb-aeec-8a8562691106"
+                  }
+                ],
+                "combinator": "and"
+              },
+              "renameOutput": true,
+              "outputKey": "Text"
+            },
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "strict",
+                  "version": 2
+                },
+                "conditions": [
+                  {
+                    "id": "9ea0ea3f-06c9-4c8b-8452-2cbda0d98d31",
+                    "leftValue": "={{ $('WhatsApp Trigger').item.json.messages[0].type}}",
+                    "rightValue": "interactive",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals",
+                      "name": "filter.operator.equals"
+                    }
+                  }
+                ],
+                "combinator": "and"
+              },
+              "renameOutput": true,
+              "outputKey": "Bouton"
+            },
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "strict",
+                  "version": 2
+                },
+                "conditions": [
+                  {
+                    "id": "a74bde5c-db5b-426c-9eeb-6db1e24da582",
+                    "leftValue": "={{ $('WhatsApp Trigger').item.json.messages[0].type}}",
+                    "rightValue": "image",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals",
+                      "name": "filter.operator.equals"
+                    }
+                  }
+                ],
+                "combinator": "and"
+              },
+              "renameOutput": true,
+              "outputKey": "Image"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.switch",
+      "typeVersion": 3.3,
+      "position": [
+        3008,
+        464
+      ],
+      "id": "e372cb63-6dbd-4b4e-9c08-4ac2bcdd68f4",
+      "name": "Switch"
+    },
+    {
+      "parameters": {
+        "documentId": {
+          "__rl": true,
+          "value": "1x5agq9uBiKbq_Pin8JybK6tfOm5_q5l1EanNAvx-XzU",
+          "mode": "list",
+          "cachedResultName": "Baloon",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1x5agq9uBiKbq_Pin8JybK6tfOm5_q5l1EanNAvx-XzU/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": "gid=0",
+          "mode": "list",
+          "cachedResultName": "Client",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1x5agq9uBiKbq_Pin8JybK6tfOm5_q5l1EanNAvx-XzU/edit#gid=0"
+        },
+        "filtersUI": {
+          "values": [
+            {
+              "lookupColumn": "Phone",
+              "lookupValue": "={{ $('WhatsApp Trigger').item.json.contacts[0].wa_id }}"
+            }
+          ]
+        },
+        "options": {
+          "returnFirstMatch": false
+        }
+      },
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        2336,
+        480
+      ],
+      "id": "fb8d0feb-2e5d-4b78-a092-dfbcfbddd929",
+      "name": "Get row(s) in sheet",
+      "alwaysOutputData": true,
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "7kvY0VfGxpHpFxQX",
+          "name": "Google Sheets account 2"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "loose",
+            "version": 2
+          },
+          "conditions": [
+            {
+              "id": "741d0bf9-4869-4b81-aa47-d0afae09e2f2",
+              "leftValue": "={{ $json.Lead_ID }}",
+              "rightValue": "",
+              "operator": {
+                "type": "number",
+                "operation": "exists",
+                "singleValue": true
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "looseTypeValidation": true,
+        "options": {}
+      },
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2,
+      "position": [
+        2560,
+        480
+      ],
+      "id": "4ac0a3a1-433a-4f88-9929-14e8c8cd379b",
+      "name": "If Exists"
+    },
+    {
+      "parameters": {
+        "operation": "append",
+        "documentId": {
+          "__rl": true,
+          "value": "1x5agq9uBiKbq_Pin8JybK6tfOm5_q5l1EanNAvx-XzU",
+          "mode": "list",
+          "cachedResultName": "Baloon",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1x5agq9uBiKbq_Pin8JybK6tfOm5_q5l1EanNAvx-XzU/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": "gid=0",
+          "mode": "list",
+          "cachedResultName": "Client",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1x5agq9uBiKbq_Pin8JybK6tfOm5_q5l1EanNAvx-XzU/edit#gid=0"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "Phone": "={{ $('WhatsApp Trigger').item.json.contacts[0].wa_id }}",
+            "Lead_ID": "''",
+            "First_Name": "''",
+            "Last_Name": "''",
+            "Lead_Status": "''",
+            "Vehicle_Brand": "''",
+            "Vehicle_Model": "''",
+            "Vehicle_Year": "''",
+            "Energy": "''",
+            "Puissance_Fiscale": "''",
+            "Renewal_Month": "''",
+            "Notes": "''",
+            "Next_Action": "''",
+            "Reminder_Date": "'",
+            "Last_Message": "''"
+          },
+          "matchingColumns": [],
+          "schema": [
+            {
+              "id": "Id",
+              "displayName": "Id",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "Phone",
+              "displayName": "Phone",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "First_Name",
+              "displayName": "First_Name",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Last_Name",
+              "displayName": "Last_Name",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Lead_ID",
+              "displayName": "Lead_ID",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Lead_Status",
+              "displayName": "Lead_Status",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Vehicle_Brand",
+              "displayName": "Vehicle_Brand",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Vehicle_Model",
+              "displayName": "Vehicle_Model",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Vehicle_Year",
+              "displayName": "Vehicle_Year",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Energy",
+              "displayName": "Energy",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Puissance_Fiscale",
+              "displayName": "Puissance_Fiscale",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Renewal_Month",
+              "displayName": "Renewal_Month",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Notes",
+              "displayName": "Notes",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Next_Action",
+              "displayName": "Next_Action",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Reminder_Date",
+              "displayName": "Reminder_Date",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Last_Message",
+              "displayName": "Last_Message",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        2784,
+        560
+      ],
+      "id": "03acbf7c-eff0-4a79-885a-90ba939df1b2",
+      "name": "Append row in sheet",
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "7kvY0VfGxpHpFxQX",
+          "name": "Google Sheets account 2"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "pollTimes": {
+          "item": [
+            {
+              "mode": "everyMinute"
+            }
+          ]
+        },
+        "documentId": {
+          "__rl": true,
+          "value": "https://docs.google.com/spreadsheets/d/1x5agq9uBiKbq_Pin8JybK6tfOm5_q5l1EanNAvx-XzU/edit?gid=0#gid=0",
+          "mode": "url"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": "gid=0",
+          "mode": "list",
+          "cachedResultName": "Client",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1x5agq9uBiKbq_Pin8JybK6tfOm5_q5l1EanNAvx-XzU/edit#gid=0"
+        },
+        "event": "rowAdded",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheetsTrigger",
+      "typeVersion": 1,
+      "position": [
+        800,
+        576
+      ],
+      "id": "61e1c7d6-f233-4da7-83d1-818f0bb704a4",
+      "name": "Google Sheets Trigger",
+      "credentials": {
+        "googleSheetsTriggerOAuth2Api": {
+          "id": "8VdPjotH7OZJX4pJ",
+          "name": "Google Sheets Trigger account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "603fa40f-f0b7-44c5-b389-6d3a3d6f5fc8",
+              "name": "chatInput",
+              "value": "={{ \"Initial message\" }}",
+              "type": "string"
+            },
+            {
+              "id": "08d82cf0-1964-42cd-a312-84ba8617f716",
+              "name": "sessionId",
+              "value": "={{ $json.Phone }}",
+              "type": "string"
+            },
+            {
+              "id": "30971426-b028-4e71-ba43-d4270b2d5b11",
+              "name": "First_Name",
+              "value": "={{ $json.First_Name }}",
+              "type": "string"
+            },
+            {
+              "id": "8f09865c-c1f7-4ef5-8ea0-5e6838f918b3",
+              "name": "Last_Name",
+              "value": "={{ $json.Last_Name }}",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        1312,
+        672
+      ],
+      "id": "3bc464f0-36b2-450f-9af2-07ec5f87c643",
+      "name": "Set ChatInput2"
+    },
+    {
+      "parameters": {},
+      "type": "n8n-nodes-base.merge",
+      "typeVersion": 3.2,
+      "position": [
+        4352,
+        656
+      ],
+      "id": "2d60a241-8c62-40d7-a5e2-860c4fd336aa",
+      "name": "Chat & Session Id"
+    },
+    {
+      "parameters": {
+        "resource": "media",
+        "operation": "mediaUrlGet",
+        "mediaGetId": "={{ $('WhatsApp Trigger').item.json.messages[0].image.id }}"
+      },
+      "type": "n8n-nodes-base.whatsApp",
+      "typeVersion": 1,
+      "position": [
+        3232,
+        752
+      ],
+      "id": "136c63ff-0cc5-4cbd-a687-59bd62427183",
+      "name": "Download media",
+      "webhookId": "942bbe28-75cd-45bc-8f82-61f1d8d4e023",
+      "credentials": {
+        "whatsAppApi": {
+          "id": "B7d3uc2MArImWr95",
+          "name": "WhatsApp account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "name": "=CG-{{ $('Get row(s) in sheet').item.json.First_Name }}-{{ $('Get row(s) in sheet').item.json.Last_Name }}",
+        "driveId": {
+          "__rl": true,
+          "mode": "list",
+          "value": "My Drive"
+        },
+        "folderId": {
+          "__rl": true,
+          "value": "19uTwodcKJbjRsSzQH5vgtxIdmrBGnAss",
+          "mode": "list",
+          "cachedResultName": "Baloon Carte Grise",
+          "cachedResultUrl": "https://drive.google.com/drive/folders/19uTwodcKJbjRsSzQH5vgtxIdmrBGnAss"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleDrive",
+      "typeVersion": 3,
+      "position": [
+        3680,
+        848
+      ],
+      "id": "4afe3639-aae7-48ce-b849-49ed63334a7d",
+      "name": "Upload file",
+      "credentials": {
+        "googleDriveOAuth2Api": {
+          "id": "3GOZUMxJzBenuQXP",
+          "name": "Google Drive account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "url": "={{ $json.url }}",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpBearerAuth",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        3456,
+        752
+      ],
+      "id": "1b6e3453-ab85-4f27-9f01-ba95cc14c0b3",
+      "name": "Download Image",
+      "credentials": {
+        "httpBearerAuth": {
+          "id": "imsDyT3c86LhIh1t",
+          "name": "Bearer Auth account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "resource": "image",
+        "operation": "analyze",
+        "modelId": {
+          "__rl": true,
+          "value": "gpt-4o-mini",
+          "mode": "list",
+          "cachedResultName": "GPT-4O-MINI"
+        },
+        "text": "Cette image est une carte grise d'un vehicule, je veux que tu extrais la totalité des informations que tu peux trouver sur cette photo",
+        "inputType": "base64",
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.openAi",
+      "typeVersion": 1.8,
+      "position": [
+        3904,
+        656
+      ],
+      "id": "5ad146a5-8a63-4108-a290-c6d6ed557eac",
+      "name": "Analyze image",
+      "credentials": {
+        "openAiApi": {
+          "id": "WfV2uiUIHN4l3cGb",
+          "name": "OpenAi account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "603fa40f-f0b7-44c5-b389-6d3a3d6f5fc8",
+              "name": "chatInput",
+              "value": "={{ $json.content }}",
+              "type": "string"
+            },
+            {
+              "id": "236153f0-243f-460d-bbd9-32f6f05f3fc4",
+              "name": "sessionId",
+              "value": "={{ $('WhatsApp Trigger').item.json.contacts[0].wa_id }}",
+              "type": "string"
+            },
+            {
+              "id": "879f6ae5-74a4-410c-9363-e538652427dd",
+              "name": "First_Name",
+              "value": "={{ $('Get row(s) in sheet').item.json.First_Name }}",
+              "type": "string"
+            },
+            {
+              "id": "948f8bdd-1574-4869-b224-fb950745fc3a",
+              "name": "Last_Name",
+              "value": "={{ $('Get row(s) in sheet').item.json.Last_Name }}",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        4128,
+        752
+      ],
+      "id": "4bf2e8bd-5c81-433f-84f0-8d82677bde46",
+      "name": "Set ChatInput3"
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 2
+          },
+          "conditions": [
+            {
+              "id": "58c0a673-66ec-4c82-827d-93ea3bbfbe88",
+              "leftValue": "={{ $json.messages }}",
+              "rightValue": "",
+              "operator": {
+                "type": "array",
+                "operation": "exists",
+                "singleValue": true
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2,
+      "position": [
+        2112,
+        480
+      ],
+      "id": "80637a22-e2d4-4b60-8cdd-dd40b4aa4a87",
+      "name": "If Contains Message"
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "603fa40f-f0b7-44c5-b389-6d3a3d6f5fc8",
+              "name": "chatInput",
+              "value": "={{ $('WhatsApp Trigger').item.json.messages[0].interactive.button_reply.title}}",
+              "type": "string"
+            },
+            {
+              "id": "236153f0-243f-460d-bbd9-32f6f05f3fc4",
+              "name": "sessionId",
+              "value": "={{ $('WhatsApp Trigger')?.item.json.contacts[0].wa_id }}",
+              "type": "string"
+            },
+            {
+              "id": "2a92f50c-5898-46c4-8f49-03638f5015ca",
+              "name": "First_Name",
+              "value": "={{ $json.First_Name }}",
+              "type": "string"
+            },
+            {
+              "id": "9ce21368-2d5f-4d9f-9243-60ea146ecc9b",
+              "name": "Last_Name",
+              "value": "={{ $json.Last_Name }}",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        4128,
+        480
+      ],
+      "id": "d20bef45-3866-41d0-9a40-c5fbce462be3",
+      "name": "Set ChatInput 2"
+    },
+    {
+      "parameters": {
+        "operation": "update",
+        "documentId": {
+          "__rl": true,
+          "value": "1x5agq9uBiKbq_Pin8JybK6tfOm5_q5l1EanNAvx-XzU",
+          "mode": "list",
+          "cachedResultName": "Baloon",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1x5agq9uBiKbq_Pin8JybK6tfOm5_q5l1EanNAvx-XzU/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": "gid=0",
+          "mode": "list",
+          "cachedResultName": "Client",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1x5agq9uBiKbq_Pin8JybK6tfOm5_q5l1EanNAvx-XzU/edit#gid=0"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {},
+          "matchingColumns": [],
+          "schema": [
+            {
+              "id": "Id",
+              "displayName": "Id",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Phone",
+              "displayName": "Phone",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "First_Name",
+              "displayName": "First_Name",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Last_Name",
+              "displayName": "Last_Name",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "row_number",
+              "displayName": "row_number",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "number",
+              "canBeUsedToMatch": true,
+              "readOnly": true,
+              "removed": true
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        3904,
+        848
+      ],
+      "id": "fe444fb4-1ca3-40e7-b809-5f48c63e4e75",
+      "name": "Update row in sheet",
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "7kvY0VfGxpHpFxQX",
+          "name": "Google Sheets account 2"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "workflowId": {
+          "__rl": true,
+          "value": "Qpgte7smYxpTnWiw",
+          "mode": "list",
+          "cachedResultUrl": "/workflow/Qpgte7smYxpTnWiw",
+          "cachedResultName": "Whatsapp Robot — WhatsApp AI Tool"
+        },
+        "workflowInputs": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "chatInput": "={{ $json.chatInput }}",
+            "sessionId": "={{ $json.sessionId }}",
+            "First_Name": "={{ $json.First_Name }}",
+            "Last_Name": "={{ $json.Last_Name }}"
+          },
+          "matchingColumns": [],
+          "schema": [
+            {
+              "id": "chatInput",
+              "displayName": "chatInput",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "canBeUsedToMatch": true,
+              "type": "string"
+            },
+            {
+              "id": "sessionId",
+              "displayName": "sessionId",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "canBeUsedToMatch": true,
+              "type": "string"
+            },
+            {
+              "id": "First_Name",
+              "displayName": "First_Name",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "canBeUsedToMatch": true,
+              "type": "string"
+            },
+            {
+              "id": "Last_Name",
+              "displayName": "Last_Name",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "canBeUsedToMatch": true,
+              "type": "string"
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": true
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.executeWorkflow",
+      "typeVersion": 1.3,
+      "position": [
+        4560,
+        656
+      ],
+      "id": "15bd61e3-d446-4564-8250-efe8dae23d7a",
+      "name": "Call 'WhatsApp AI Tool'"
+    },
+    {
+      "parameters": {
+        "options": {
+          "reset": false
+        }
+      },
+      "type": "n8n-nodes-base.splitInBatches",
+      "typeVersion": 3,
+      "position": [
+        1056,
+        576
+      ],
+      "id": "7058270b-062a-4f8d-b8ce-4d268d2e7e46",
+      "name": "Loop Over Items"
+    },
+    {
+      "parameters": {
+        "workflowId": {
+          "__rl": true,
+          "value": "Qpgte7smYxpTnWiw",
+          "mode": "list",
+          "cachedResultUrl": "/workflow/Qpgte7smYxpTnWiw",
+          "cachedResultName": "Whatsapp Robot — WhatsApp AI Tool"
+        },
+        "workflowInputs": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "chatInput": "={{ $json.chatInput }}",
+            "sessionId": "={{ $json.sessionId }}",
+            "First_Name": "={{ $json.First_Name }}",
+            "Last_Name": "={{ $json.Last_Name }}"
+          },
+          "matchingColumns": [],
+          "schema": [
+            {
+              "id": "chatInput",
+              "displayName": "chatInput",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "canBeUsedToMatch": true,
+              "type": "string"
+            },
+            {
+              "id": "sessionId",
+              "displayName": "sessionId",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "canBeUsedToMatch": true,
+              "type": "string"
+            },
+            {
+              "id": "First_Name",
+              "displayName": "First_Name",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "canBeUsedToMatch": true,
+              "type": "string"
+            },
+            {
+              "id": "Last_Name",
+              "displayName": "Last_Name",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "canBeUsedToMatch": true,
+              "type": "string"
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": true
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.executeWorkflow",
+      "typeVersion": 1.3,
+      "position": [
+        1504,
+        672
+      ],
+      "id": "dce196fb-d8d4-4803-8458-03b96f839d4c",
+      "name": "Call 'WhatsApp AI Tool'1"
+    },
+    {
+      "parameters": {
+        "content": "# Google Sheet Trigger Workflow Summary\n\n**What it does:** Automatically monitors a Google Sheet for new rows and sends each new contact to a WhatsApp AI chatbot.\n\n**Flow:** Google Sheet → Loop through new entries → Format data → Trigger WhatsApp AI Tool\n\n**Key Requirements:**\n- Google Sheet with Phone, First_Name, Last_Name columns\n- Google Sheets API credentials\n- Active WhatsApp AI Tool workflow\n\n**Purpose:** Automatically initiate WhatsApp conversations with new leads/customers added to your spreadsheet.\n\n**Polling:** Checks for new rows every minute.",
+        "height": 1200,
+        "width": 1184,
+        "color": 4
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        576,
+        -160
+      ],
+      "typeVersion": 1,
+      "id": "58b919c5-1157-4726-a4a3-37c649c8e431",
+      "name": "Sticky Note"
+    },
+    {
+      "parameters": {
+        "content": "# WhatsApp AI Tool Workflow Summary\n\n**What it does:** Receives WhatsApp messages, processes different message types (text, buttons, images), manages customer data in Google Sheets, and responds via AI chatbot.\n\n**Flow:** WhatsApp Message → Check Customer in Sheet → Handle Message Type → Process & Store Data → Send to AI Tool\n\n**Message Types Handled:**\n- **Text**: Direct text messages\n- **Interactive Buttons**: Button click responses  \n- **Images**: Car registration documents (analyzed by AI)\n\n**Key Features:**\n- Automatic customer registration in Google Sheets\n- Image analysis for car registration documents\n- File upload to Google Drive for document storage\n- AI-powered response generation\n\n**Requirements:**\n- WhatsApp Business API credentials\n- Google Sheets with customer data structure\n- Google Drive for file storage\n- OpenAI API for image analysis\n- Active WhatsApp AI Tool workflow\n\n**Purpose:** Complete WhatsApp customer service automation with document processing and intelligent responses.\n",
+        "height": 1200,
+        "width": 3024,
+        "color": 5
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        1776,
+        -160
+      ],
+      "typeVersion": 1,
+      "id": "a93afcfb-a595-444d-95d2-3400e5d2b12f",
+      "name": "Sticky Note1"
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "WhatsApp Trigger": {
+      "main": [
+        [
+          {
+            "node": "If Contains Message",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Set ChatInput": {
+      "main": [
+        [
+          {
+            "node": "Chat & Session Id",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Switch": {
+      "main": [
+        [
+          {
+            "node": "Set ChatInput",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Set ChatInput 2",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Download media",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Get row(s) in sheet": {
+      "main": [
+        [
+          {
+            "node": "If Exists",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "If Exists": {
+      "main": [
+        [
+          {
+            "node": "Switch",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Append row in sheet",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Append row in sheet": {
+      "main": [
+        [
+          {
+            "node": "Switch",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Google Sheets Trigger": {
+      "main": [
+        [
+          {
+            "node": "Loop Over Items",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Set ChatInput2": {
+      "main": [
+        [
+          {
+            "node": "Call 'WhatsApp AI Tool'1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Chat & Session Id": {
+      "main": [
+        [
+          {
+            "node": "Call 'WhatsApp AI Tool'",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Download media": {
+      "main": [
+        [
+          {
+            "node": "Download Image",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Download Image": {
+      "main": [
+        [
+          {
+            "node": "Upload file",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "Analyze image",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Upload file": {
+      "main": [
+        [
+          {
+            "node": "Update row in sheet",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Analyze image": {
+      "main": [
+        [
+          {
+            "node": "Set ChatInput3",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Set ChatInput3": {
+      "main": [
+        [
+          {
+            "node": "Chat & Session Id",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "If Contains Message": {
+      "main": [
+        [
+          {
+            "node": "Get row(s) in sheet",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Set ChatInput 2": {
+      "main": [
+        [
+          {
+            "node": "Chat & Session Id",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Update row in sheet": {
+      "main": [
+        [
+          {
+            "node": "Set ChatInput3",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Loop Over Items": {
+      "main": [
+        [],
+        [
+          {
+            "node": "Set ChatInput2",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Call 'WhatsApp AI Tool'1": {
+      "main": [
+        [
+          {
+            "node": "Loop Over Items",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "versionId": "3331b37b-50b2-4526-8d64-6c5f02b52f40",
+  "meta": {
+    "templateCredsSetupCompleted": true,
+    "instanceId": "e0c0107db540fbdc6f63184113267c31cb306299b6b38883edce5023dce451a2"
+  },
+  "id": "Ubqd0I72r3UMLmcP",
+  "tags": []
+}
